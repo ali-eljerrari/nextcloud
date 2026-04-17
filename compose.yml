@@ -9,7 +9,7 @@ services:
       - ./html:/var/www/html
       - ./custom_apps:/var/www/html/custom_apps
       - ./config:/var/www/html/config
-      - ./data:/var/www/html/data
+      - nextcloud-data:/var/www/html/data
     labels:
       - "traefik.enable=true"
       - "traefik.http.routers.nextcloud.rule=Host(`${SUBDOMAIN}.${DOMAIN_NAME}`)"
@@ -53,6 +53,8 @@ services:
       - OBJECTSTORE_S3_SSL=false
       - OBJECTSTORE_S3_USEPATH_STYLE=true
 
+volumes:
+  nextcloud-data:
 
 networks:
   self-hosted:
